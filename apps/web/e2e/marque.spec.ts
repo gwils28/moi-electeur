@@ -9,8 +9,10 @@ test("en-tête : logo cliquable vers l'accueil, alternative textuelle explicite"
   const logo = banner.getByRole("link", { name: "Moi Électeur, accueil" });
   await expect(logo).toBeVisible();
   // Symbole et logotype réellement chargés (pas d'icône cassée).
+  // Symbole en image ; logotype en SVG en ligne (suit le thème choisi, PLAN D62).
+  await expect(logo.getByTestId("logotype")).toBeVisible();
   const images = logo.locator("img");
-  await expect(images).toHaveCount(2);
+  await expect(images).toHaveCount(1);
   for (const img of await images.all()) {
     const loaded = await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0);
     expect(loaded).toBe(true);
