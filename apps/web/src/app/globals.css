@@ -9,51 +9,45 @@
  * Contrastes AA vérifiés dans les deux thèmes.
  */
 :root {
+  /* Thème du système par défaut ; choix explicite de l'utilisateur via [data-theme] (PLAN D62). */
   color-scheme: light dark;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #eef2f7;
-  --fg: #1e293b;
-  --heading: #0b2265;
-  --muted: #475569;
-  --line: #e2e8f0;
+  --bg: light-dark(#f8fafc, #0f172a);
+  --surface: light-dark(#ffffff, #1e293b);
+  --surface-2: light-dark(#eef2f7, #273449);
+  --fg: light-dark(#1e293b, #f8fafc);
+  --heading: light-dark(#0b2265, #f8fafc);
+  --muted: light-dark(#475569, #94a3b8);
+  --line: light-dark(#e2e8f0, #334155);
   --line-strong: #64748b;
-  --decor: #94a3b8;
-  --accent: #0b2265;
+  --decor: light-dark(#94a3b8, #64748b);
+  --accent: light-dark(#0b2265, #2563eb);
   --accent-fg: #ffffff;
-  --link: #2563eb;
-  --dial: #2563eb;
-  --track: #e2e8f0;
-  --warn-bg: #fef3c7;
+  --link: light-dark(#2563eb, #60a5fa);
+  --dial: light-dark(#2563eb, #60a5fa);
+  --track: light-dark(#e2e8f0, #334155);
+  --warn-bg: light-dark(#fef3c7, #3a2a0a);
   --warn-line: #f59e0b;
-  --danger-line: #e21b23;
-  --blind: #64748b;
+  --danger-line: light-dark(#e21b23, #f87171);
+  --blind: light-dark(#64748b, #94a3b8);
   --shadow-card: 0 1px 2px rgb(11 34 101 / 0.06), 0 1px 1px rgb(11 34 101 / 0.04);
   --shadow-pop: 0 8px 24px rgb(11 34 101 / 0.14);
 }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+/* Ombres (pas des couleurs, hors de light-dark()) : mêmes conditions que le thème sombre. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #273449;
-    --fg: #f8fafc;
-    --heading: #f8fafc;
-    --muted: #94a3b8;
-    --line: #334155;
-    --line-strong: #64748b;
-    --decor: #64748b;
-    --accent: #2563eb;
-    --accent-fg: #ffffff;
-    --link: #60a5fa;
-    --dial: #60a5fa;
-    --track: #334155;
-    --warn-bg: #3a2a0a;
-    --warn-line: #f59e0b;
-    --danger-line: #f87171;
-    --blind: #94a3b8;
+  :root:not([data-theme="light"]) {
     --shadow-card: none;
     --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5);
   }
+}
+:root[data-theme="dark"] {
+  --shadow-card: none;
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5);
 }
 
 /* Tokens exposés à Tailwind : bg-surface, text-muted, border-line, bg-accent... */

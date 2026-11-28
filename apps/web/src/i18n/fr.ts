@@ -122,6 +122,9 @@ export const fr = {
       "Candidats affichés dans un ordre tiré au sort",
     ],
   },
+  theme: {
+    toggle: "Thème sombre",
+  },
   footer: {
     label: "Informations sur le site",
     methodology: "Méthodologie",

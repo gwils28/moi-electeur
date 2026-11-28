@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { Logotype } from "@/components/Logotype";
 import { MainNav } from "@/components/MainNav";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { fr } from "@/i18n/fr";
 import "./globals.css";
 
@@ -12,8 +16,13 @@ export const metadata: Metadata = { title: fr.appName, description: fr.tagline }
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Rendu à chaque requête : le nonce de la CSP (proxy.ts) n'existe pas au build.
   await connection();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="fr">
+    // `data-theme` est posé par THEME_SCRIPT avant l'hydratation (PLAN D62).
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a
           href="#contenu"
@@ -32,18 +41,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 unoptimized
                 priority
               />
-              {/* Nom décoratif (le lien est nommé par l'alternative du symbole). SVG servi tel
-                quel : il suit le thème clair ou sombre du système, comme l'app. */}
-              <Image
-                src="/brand/logotype.svg"
-                alt=""
-                width={123}
-                height={22}
-                unoptimized
-                priority
-              />
+              {/* Nom décoratif (le lien est nommé par l'alternative du symbole). */}
+              <Logotype />
             </Link>
             <MainNav />
+            <div className="ml-auto">
+              <ThemeToggle />
+            </div>
           </div>
         </header>
         <div id="contenu" tabIndex={-1} className="outline-none">
